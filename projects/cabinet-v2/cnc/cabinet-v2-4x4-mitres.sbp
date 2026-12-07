@@ -1,0 +1,224 @@
+' cabinet v2 -- 4x4 sheet, SETUP A, MITRES (8 x 45 deg bevels)
+' ShopBot SB3 part file -- ALL COORDINATES IN INCHES
+' Run on the same setup as side-a: same X0Y0, Z0 on the top face.
+' Cutter 90 deg V-groove bit, 1.000 in dia, 1/2 in shank (YONICO 14996).
+' Spindle 13000 rpm. Feeds 1.0 in/s XY, 0.3 in/s Z.
+' Stock 12.70 mm. Apex stops 0.2 mm above the bottom face: the point
+' never touches the table and a film is left on the edge to hold the part.
+' If the whole sheet is thicker than Z0+12.7 the point reaches further, so
+' RE-ZERO Z0 IF THE SHEET HAS BEEN RE-SEATED SINCE side-a.
+' Cut order: 5 depth passes, shallowest first. Then flip for side-b.
+' SO,1,1 / SO,1,0 = spindle output 1. Air-cut first.
+SA
+VS,3.0,1.0
+MS,1.0,0.3,0.4,0.15
+TR,13000
+SO,1,1
+' ===== pass 1/5  apex -2.50 mm =====
+' frame l L end  x 10.0  apex x 20.20  far flank reaches x 17.70
+J3,0.7953,0.3937,0.25
+M3,0.7953,0.3937,-0.0984
+M2,0.7953,5.6852
+JZ,0.25
+' frame l R end  x 1210.0  apex x 1199.80  far flank reaches x 1202.30
+J3,47.2362,0.3937,0.25
+M3,47.2362,0.3937,-0.0984
+M2,47.2362,7.0866
+JZ,0.25
+' frame r L end  x 10.0  apex x 20.20  far flank reaches x 17.70
+J3,0.7953,7.5591,0.25
+M3,0.7953,7.5591,-0.0984
+M2,0.7953,14.2520
+JZ,0.25
+' frame r R end  x 1210.0  apex x 1199.80  far flank reaches x 1202.30
+J3,47.2362,7.5591,0.25
+M3,47.2362,7.5591,-0.0984
+M2,47.2362,12.8505
+JZ,0.25
+' frame top L end  x 10.0  apex x 20.20  far flank reaches x 17.70
+J3,0.7953,14.7244,0.25
+M3,0.7953,14.7244,-0.0984
+M2,0.7953,21.4173
+JZ,0.25
+' frame top R end  x 510.0  apex x 499.80  far flank reaches x 502.30
+J3,19.6772,14.7244,0.25
+M3,19.6772,14.7244,-0.0984
+M2,19.6772,21.4173
+JZ,0.25
+' frame bottom L end  x 522.0  apex x 532.20  far flank reaches x 529.70
+J3,20.9528,14.7244,0.25
+M3,20.9528,14.7244,-0.0984
+M2,20.9528,20.0159
+JZ,0.25
+' frame bottom R end  x 1022.0  apex x 1011.80  far flank reaches x 1014.30
+J3,39.8346,14.7244,0.25
+M3,39.8346,14.7244,-0.0984
+M2,39.8346,20.0159
+JZ,0.25
+' ===== pass 2/5  apex -5.00 mm =====
+' frame l L end  x 10.0  apex x 17.70  far flank reaches x 12.70
+J3,0.6969,5.6852,0.25
+M3,0.6969,5.6852,-0.1969
+M2,0.6969,0.3937
+JZ,0.25
+' frame l R end  x 1210.0  apex x 1202.30  far flank reaches x 1207.30
+J3,47.3346,7.0866,0.25
+M3,47.3346,7.0866,-0.1969
+M2,47.3346,0.3937
+JZ,0.25
+' frame r L end  x 10.0  apex x 17.70  far flank reaches x 12.70
+J3,0.6969,14.2520,0.25
+M3,0.6969,14.2520,-0.1969
+M2,0.6969,7.5591
+JZ,0.25
+' frame r R end  x 1210.0  apex x 1202.30  far flank reaches x 1207.30
+J3,47.3346,12.8505,0.25
+M3,47.3346,12.8505,-0.1969
+M2,47.3346,7.5591
+JZ,0.25
+' frame top L end  x 10.0  apex x 17.70  far flank reaches x 12.70
+J3,0.6969,21.4173,0.25
+M3,0.6969,21.4173,-0.1969
+M2,0.6969,14.7244
+JZ,0.25
+' frame top R end  x 510.0  apex x 502.30  far flank reaches x 507.30
+J3,19.7756,21.4173,0.25
+M3,19.7756,21.4173,-0.1969
+M2,19.7756,14.7244
+JZ,0.25
+' frame bottom L end  x 522.0  apex x 529.70  far flank reaches x 524.70
+J3,20.8543,20.0159,0.25
+M3,20.8543,20.0159,-0.1969
+M2,20.8543,14.7244
+JZ,0.25
+' frame bottom R end  x 1022.0  apex x 1014.30  far flank reaches x 1019.30
+J3,39.9331,20.0159,0.25
+M3,39.9331,20.0159,-0.1969
+M2,39.9331,14.7244
+JZ,0.25
+' ===== pass 3/5  apex -7.50 mm =====
+' frame l L end  x 10.0  apex x 15.20  far flank reaches x 7.70
+J3,0.5984,0.3937,0.25
+M3,0.5984,0.3937,-0.2953
+M2,0.5984,5.6852
+JZ,0.25
+' frame l R end  x 1210.0  apex x 1204.80  far flank reaches x 1212.30
+J3,47.4331,0.3937,0.25
+M3,47.4331,0.3937,-0.2953
+M2,47.4331,7.0866
+JZ,0.25
+' frame r L end  x 10.0  apex x 15.20  far flank reaches x 7.70
+J3,0.5984,7.5591,0.25
+M3,0.5984,7.5591,-0.2953
+M2,0.5984,14.2520
+JZ,0.25
+' frame r R end  x 1210.0  apex x 1204.80  far flank reaches x 1212.30
+J3,47.4331,7.5591,0.25
+M3,47.4331,7.5591,-0.2953
+M2,47.4331,12.8505
+JZ,0.25
+' frame top L end  x 10.0  apex x 15.20  far flank reaches x 7.70
+J3,0.5984,14.7244,0.25
+M3,0.5984,14.7244,-0.2953
+M2,0.5984,21.4173
+JZ,0.25
+' frame top R end  x 510.0  apex x 504.80  far flank reaches x 512.30
+J3,19.8740,14.7244,0.25
+M3,19.8740,14.7244,-0.2953
+M2,19.8740,21.4173
+JZ,0.25
+' frame bottom L end  x 522.0  apex x 527.20  far flank reaches x 519.70
+J3,20.7559,14.7244,0.25
+M3,20.7559,14.7244,-0.2953
+M2,20.7559,20.0159
+JZ,0.25
+' frame bottom R end  x 1022.0  apex x 1016.80  far flank reaches x 1024.30
+J3,40.0315,14.7244,0.25
+M3,40.0315,14.7244,-0.2953
+M2,40.0315,20.0159
+JZ,0.25
+' ===== pass 4/5  apex -10.00 mm =====
+' frame l L end  x 10.0  apex x 12.70  far flank reaches x 2.70
+J3,0.5000,5.6852,0.25
+M3,0.5000,5.6852,-0.3937
+M2,0.5000,0.3937
+JZ,0.25
+' frame l R end  x 1210.0  apex x 1207.30  far flank reaches x 1217.30
+J3,47.5315,7.0866,0.25
+M3,47.5315,7.0866,-0.3937
+M2,47.5315,0.3937
+JZ,0.25
+' frame r L end  x 10.0  apex x 12.70  far flank reaches x 2.70
+J3,0.5000,14.2520,0.25
+M3,0.5000,14.2520,-0.3937
+M2,0.5000,7.5591
+JZ,0.25
+' frame r R end  x 1210.0  apex x 1207.30  far flank reaches x 1217.30
+J3,47.5315,12.8505,0.25
+M3,47.5315,12.8505,-0.3937
+M2,47.5315,7.5591
+JZ,0.25
+' frame top L end  x 10.0  apex x 12.70  far flank reaches x 2.70
+J3,0.5000,21.4173,0.25
+M3,0.5000,21.4173,-0.3937
+M2,0.5000,14.7244
+JZ,0.25
+' frame top R end  x 510.0  apex x 507.30  far flank reaches x 517.30
+J3,19.9724,21.4173,0.25
+M3,19.9724,21.4173,-0.3937
+M2,19.9724,14.7244
+JZ,0.25
+' frame bottom L end  x 522.0  apex x 524.70  far flank reaches x 514.70
+J3,20.6575,20.0159,0.25
+M3,20.6575,20.0159,-0.3937
+M2,20.6575,14.7244
+JZ,0.25
+' frame bottom R end  x 1022.0  apex x 1019.30  far flank reaches x 1029.30
+J3,40.1299,20.0159,0.25
+M3,40.1299,20.0159,-0.3937
+M2,40.1299,14.7244
+JZ,0.25
+' ===== pass 5/5  apex -12.50 mm =====
+' frame l L end  x 10.0  apex x 10.20  far flank reaches x -2.30
+J3,0.4016,0.3937,0.25
+M3,0.4016,0.3937,-0.4921
+M2,0.4016,5.6852
+JZ,0.25
+' frame l R end  x 1210.0  apex x 1209.80  far flank reaches x 1222.30
+J3,47.6299,0.3937,0.25
+M3,47.6299,0.3937,-0.4921
+M2,47.6299,7.0866
+JZ,0.25
+' frame r L end  x 10.0  apex x 10.20  far flank reaches x -2.30
+J3,0.4016,7.5591,0.25
+M3,0.4016,7.5591,-0.4921
+M2,0.4016,14.2520
+JZ,0.25
+' frame r R end  x 1210.0  apex x 1209.80  far flank reaches x 1222.30
+J3,47.6299,7.5591,0.25
+M3,47.6299,7.5591,-0.4921
+M2,47.6299,12.8505
+JZ,0.25
+' frame top L end  x 10.0  apex x 10.20  far flank reaches x -2.30
+J3,0.4016,14.7244,0.25
+M3,0.4016,14.7244,-0.4921
+M2,0.4016,21.4173
+JZ,0.25
+' frame top R end  x 510.0  apex x 509.80  far flank reaches x 522.30
+J3,20.0709,14.7244,0.25
+M3,20.0709,14.7244,-0.4921
+M2,20.0709,21.4173
+JZ,0.25
+' frame bottom L end  x 522.0  apex x 522.20  far flank reaches x 509.70
+J3,20.5591,14.7244,0.25
+M3,20.5591,14.7244,-0.4921
+M2,20.5591,20.0159
+JZ,0.25
+' frame bottom R end  x 1022.0  apex x 1021.80  far flank reaches x 1034.30
+J3,40.2283,14.7244,0.25
+M3,40.2283,14.7244,-0.4921
+M2,40.2283,20.0159
+JZ,0.25
+SO,1,0
+J3,0.0000,0.0000,1.0000
+END

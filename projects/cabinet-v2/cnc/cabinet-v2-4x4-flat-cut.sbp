@@ -1,0 +1,74 @@
+' cabinet v2 FLAT JOIN -- 4x4 sheet, single setup, no flip
+' ShopBot SB3 part file -- ALL COORDINATES IN INCHES
+' Sheet 1220 x 1220 mm. X0Y0 = sheet lower-left. Z0 = top of stock.
+' Cutter 1/4 in COMPRESSION spiral (SpeTool B09DTSXTRD, 6.35 mm, 2 flute).
+' Spindle 15000 rpm. Feeds 1.8 in/s XY, 0.4 in/s Z (chipload 0.0036 in).
+' Parts: 2 sides 1174.6 x 170, 2 caps 511.4 x 170. All profiles, no joinery.
+' Profile passes -6.35 mm then -13.2 mm (0.5 into the spoilboard).
+' No dados, no rabbets, no mitres, no sheet flip -- everything is square.
+' NOTE: each part goes fully free on the finish pass. Add tabs or screw the
+' offcuts down if you have seen parts shift. SO,1,1 / SO,1,0 = spindle.
+SA
+VS,3.0,1.0
+MS,1.8,0.4,0.4,0.2
+TR,15000
+SO,1,1
+' --- side l profile  1174.6 x 170.0 mm ---
+J3,0.2687,7.2116,0.25
+M3,0.2687,7.2116,-0.2500
+M2,46.7628,7.2116
+M2,46.7628,0.2687
+M2,0.2687,0.2687
+M2,0.2687,7.2116
+JZ,0.25
+M3,0.2687,7.2116,-0.5197
+M2,46.7628,7.2116
+M2,46.7628,0.2687
+M2,0.2687,0.2687
+M2,0.2687,7.2116
+JZ,0.25
+' --- side r profile  1174.6 x 170.0 mm ---
+J3,0.2687,14.3770,0.25
+M3,0.2687,14.3770,-0.2500
+M2,46.7628,14.3770
+M2,46.7628,7.4341
+M2,0.2687,7.4341
+M2,0.2687,14.3770
+JZ,0.25
+M3,0.2687,14.3770,-0.5197
+M2,46.7628,14.3770
+M2,46.7628,7.4341
+M2,0.2687,7.4341
+M2,0.2687,14.3770
+JZ,0.25
+' --- cap a profile  511.4 x 170.0 mm ---
+J3,0.2687,21.5423,0.25
+M3,0.2687,21.5423,-0.2500
+M2,20.6526,21.5423
+M2,20.6526,14.5994
+M2,0.2687,14.5994
+M2,0.2687,21.5423
+JZ,0.25
+M3,0.2687,21.5423,-0.5197
+M2,20.6526,21.5423
+M2,20.6526,14.5994
+M2,0.2687,14.5994
+M2,0.2687,21.5423
+JZ,0.25
+' --- cap b profile  511.4 x 170.0 mm ---
+J3,20.8750,21.5423,0.25
+M3,20.8750,21.5423,-0.2500
+M2,41.2589,21.5423
+M2,41.2589,14.5994
+M2,20.8750,14.5994
+M2,20.8750,21.5423
+JZ,0.25
+M3,20.8750,21.5423,-0.5197
+M2,41.2589,21.5423
+M2,41.2589,14.5994
+M2,20.8750,14.5994
+M2,20.8750,21.5423
+JZ,0.25
+SO,1,0
+J3,0.0000,0.0000,1.0000
+END

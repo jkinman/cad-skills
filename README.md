@@ -2,6 +2,8 @@
 
 Skills for CNC / CAD work, written so any model or agent harness can use them.
 Each skill is a plain Markdown instruction file plus optional data and scripts.
+The repo also holds the projects those skills were used on: models, toolpaths,
+print files and renders.
 
 ## Layout
 
@@ -9,6 +11,7 @@ Each skill is a plain Markdown instruction file plus optional data and scripts.
 cad-skills/
 ├── tools/
 │   └── tool_library.json        # your bits, shared by every skill
+├── projects/                    # one folder per build, see Projects below
 └── skills/
     └── v-carve-inlay/
         ├── SKILL.md             # the instructions (start here)
@@ -28,6 +31,27 @@ cad-skills/
 | Skill | What it does |
 |---|---|
 | [v-carve-inlay](skills/v-carve-inlay/SKILL.md) | Plans a V-carve inlay: picks bits from your library, computes depths, gaps and tip correction, orders toolpaths, and runs the fit checks. |
+
+## Projects
+
+Each project folder groups its files by kind: `model/` (SolidCraft `.sc`, STEP,
+Fusion `.f3d`), `cnc/` (ShopBot `.sbp` toolpaths), `layouts/` (DXF sheet layouts),
+`print/` (STL), `scripts/` (generators), and `images/` or `renders/`.
+Toolpaths that were replaced live in `cnc/superseded/`. `.bak` files are not committed.
+
+| Project | What's in it |
+|---|---|
+| [art-deco-chair](projects/art-deco-chair/) | SolidCraft model, STEP, GLB and a hero render. |
+| [cabinet-v2](projects/cabinet-v2/) | Fusion/STEP model, 4×4 sheet layouts, ShopBot toolpaths, the Python generators that write them, and the [cut plan](projects/cabinet-v2/cabinet-v2-4x4-plan.html). |
+| [cutters](projects/cutters/) | Thin-wall cutters (wine bottle, wine glass, WWDD): SolidCraft models, STLs and renders. |
+| [dyson-v6-gap-bracket](projects/dyson-v6-gap-bracket/) | SolidCraft model, STEP, print-ready STLs (as modelled and `-laid` for printing) and renders. |
+| [flip-top-desk](projects/flip-top-desk/) | SolidCraft model and the [design and build sheet](projects/flip-top-desk/flip-top-desk.md). |
+
+The cabinet scripts write their `.sbp` files into `../cnc/` relative to themselves:
+
+```sh
+python3 projects/cabinet-v2/scripts/cabinet-v2-flat-join.py
+```
 
 ## Using a skill with a model
 

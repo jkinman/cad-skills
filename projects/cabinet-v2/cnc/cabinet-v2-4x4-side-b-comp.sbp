@@ -1,0 +1,91 @@
+' cabinet v2 -- 4x4 sheet, SETUP B (side panel rabbets, then part profiles)
+' TURN THE SHEET OVER 180 deg about the horizontal line across its MIDDLE (Y=610),
+' not about a front edge: a point at (X,Y) in setup A is now at (X, 1220-Y), X unchanged.
+' Re-zero X0Y0 to the same sheet corner and Z on the new top face.
+' Cutter 1/4 in COMPRESSION spiral (SpeTool B09DTSXTRD, 6.35 mm, 2 flute).
+' Spindle 15000 rpm. Feeds 1.8 in/s XY, 0.4 in/s Z (chipload 0.0036 in).
+' Cuts: back-edge rabbet of both side panels (6.35 deep), then all 4 outlines through.
+' Profiles in TWO passes: -6.35 mm rough, then -13.2 mm (0.5 into the spoilboard).
+' The full-depth second pass is what lets the downcut half clean the top edge.
+SA
+VS,3.0,1.0
+MS,1.8,0.4,0.4,0.2
+TR,15000
+SO,1,1
+' --- frame l back rabbet ---
+' rabbet frame l x 16.4-1203.7  y 1203.7-1210.0
+J3,0.7687,47.5128,0.25
+M3,0.7687,47.5128,-0.2500
+M2,47.2628,47.5128
+M2,0.7687,47.5128
+JZ,0.25
+' --- frame r back rabbet ---
+' rabbet frame r x 16.4-1203.7  y 1021.6-1028.0
+J3,0.7687,40.3474,0.25
+M3,0.7687,40.3474,-0.2500
+M2,47.2628,40.3474
+M2,0.7687,40.3474
+JZ,0.25
+' --- frame l profile ---
+J3,47.7628,47.7628,0.25
+M3,47.7628,47.7628,-0.2500
+M2,47.7628,40.8199
+M2,7.2483,40.8199
+M2,0.2687,42.3559
+M2,0.2687,47.7628
+M2,47.7628,47.7628
+JZ,0.25
+M3,47.7628,47.7628,-0.5197
+M2,47.7628,40.8199
+M2,7.2483,40.8199
+M2,0.2687,42.3559
+M2,0.2687,47.7628
+M2,47.7628,47.7628
+JZ,0.25
+' --- frame r profile ---
+J3,0.2687,40.5974,0.25
+M3,0.2687,40.5974,-0.2500
+M2,47.7628,40.5974
+M2,47.7628,35.1905
+M2,40.7832,33.6545
+M2,0.2687,33.6545
+M2,0.2687,40.5974
+JZ,0.25
+M3,0.2687,40.5974,-0.5197
+M2,47.7628,40.5974
+M2,47.7628,35.1905
+M2,40.7832,33.6545
+M2,0.2687,33.6545
+M2,0.2687,40.5974
+JZ,0.25
+' --- frame top profile ---
+J3,0.2687,33.4321,0.25
+M3,0.2687,33.4321,-0.2500
+M2,20.2037,33.4321
+M2,20.2037,26.4892
+M2,0.2687,26.4892
+M2,0.2687,33.4321
+JZ,0.25
+M3,0.2687,33.4321,-0.5197
+M2,20.2037,33.4321
+M2,20.2037,26.4892
+M2,0.2687,26.4892
+M2,0.2687,33.4321
+JZ,0.25
+' --- frame bottom profile ---
+J3,20.4262,33.4321,0.25
+M3,20.4262,33.4321,-0.2500
+M2,40.3612,33.4321
+M2,40.3612,27.8906
+M2,20.4262,27.8906
+M2,20.4262,33.4321
+JZ,0.25
+M3,20.4262,33.4321,-0.5197
+M2,40.3612,33.4321
+M2,40.3612,27.8906
+M2,20.4262,27.8906
+M2,20.4262,33.4321
+JZ,0.25
+SO,1,0
+J3,0.0000,0.0000,1.0000
+END
