@@ -1,0 +1,68 @@
+# cad-skills
+
+Skills for CNC / CAD work, written so any model or agent harness can use them.
+Each skill is a plain Markdown instruction file plus optional data and scripts.
+
+## Layout
+
+```
+cad-skills/
+├── tools/
+│   └── tool_library.json        # your bits, shared by every skill
+└── skills/
+    └── v-carve-inlay/
+        ├── SKILL.md             # the instructions (start here)
+        ├── references/
+        │   └── sources.md       # where each fact came from
+        └── scripts/
+            └── inlay_calc.py    # calculator, Python 3 standard library only
+```
+
+- **One folder per skill** under `skills/`. `SKILL.md` has YAML front matter
+  (`name`, `description`) followed by the instructions.
+- **`tools/tool_library.json`** is the single source of truth for the bits you
+  own. Add a bit here once and every skill sees it.
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| [v-carve-inlay](skills/v-carve-inlay/SKILL.md) | Plans a V-carve inlay: picks bits from your library, computes depths, gaps and tip correction, orders toolpaths, and runs the fit checks. |
+
+## Using a skill with a model
+
+**Harness with skill support** (Claude Code, Claude apps, or anything that reads
+`SKILL.md` folders): clone the repo and point the harness's skills directory at
+`skills/`, or copy a skill folder into it. Keep `tools/` at the repo root next to
+`skills/` so the shared library resolves.
+
+**Any other model or harness:**
+
+1. Paste the skill's `SKILL.md` into the system prompt (or attach it).
+2. Give the model file access to the repo so it can read `tools/tool_library.json`
+   and `references/`, and, if it can run code, `scripts/`.
+3. If it cannot read files, paste `tools/tool_library.json` into the prompt too.
+
+**Running the calculator directly:**
+
+```sh
+python3 skills/v-carve-inlay/scripts/inlay_calc.py --list
+python3 skills/v-carve-inlay/scripts/inlay_calc.py --show amana-46473
+```
+
+The script finds the library in this order: the `CAD_TOOL_LIBRARY` environment
+variable, `tools/tool_library.json` at the repo root, then a `references/tool_library.json`
+copy inside the skill folder. `--lib <path>` overrides all of them.
+
+## Adding a skill
+
+1. Create `skills/<skill-name>/SKILL.md` with `name` and `description` front matter.
+2. Put supporting data in `references/` and code in `scripts/` (standard library only
+   if possible, so it runs anywhere).
+3. Read bits from `tools/tool_library.json`; don't keep a private copy.
+4. Add a row to the Skills table above.
+
+## Safety
+
+Feeds, speeds and depths produced by these skills are starting values. Check them
+against your machine, material and bit maker's data, and run a test cut first.

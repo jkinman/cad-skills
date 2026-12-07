@@ -1,0 +1,146 @@
+{
+  "_readme": "jk's CNC tool library. Units: inches (original metric values kept in *_mm fields). angle_per_side_deg = angle of ONE side from the bit axis; angle_included_deg = full tip angle (2 x per side). V-carve formulas use t = tan(angle_per_side_deg). 'verified' lists fields confirmed from a maker/retailer page; anything else is an assumption to confirm with the user. Add new bits by copying the TEMPLATE entry.",
+  "units": "in",
+  "tools": [
+    {
+      "id": "amana-46473",
+      "nickname": "Amana 6.2deg tapered ball nose (detail / V-carve bit)",
+      "brand": "Amana Tool",
+      "model": "46473",
+      "source_url": "https://www.amazon.ca/dp/B07BRZDQ5J",
+      "spec_source": "https://www.cncrouterstore.ca/products/amana-tool-46473",
+      "type": "tapered_ball_nose",
+      "roles": [
+        "vcarve_detail",
+        "3d_finish"
+      ],
+      "angle_per_side_deg": 6.2,
+      "angle_included_deg": 12.4,
+      "tip_diameter": 0.0197,
+      "tip_diameter_mm": 0.5,
+      "tip_radius": 0.0098,
+      "tip_radius_mm": 0.25,
+      "cut_diameter": null,
+      "shank": 0.2362,
+      "shank_mm": 6.0,
+      "cutting_length": 1.043,
+      "cutting_length_mm": 26.5,
+      "overall_length": 2.953,
+      "overall_length_mm": 75,
+      "flutes": 3,
+      "direction": "upcut",
+      "coating": "ZrN",
+      "verified": [
+        "tip_diameter_mm",
+        "tip_radius_mm",
+        "angle (6.2 deg)",
+        "cutting_length_mm",
+        "shank_mm",
+        "overall_length_mm",
+        "flutes",
+        "direction",
+        "coating"
+      ],
+      "assumptions": [
+        "6.2 deg is per side (industry convention for tapered carving bits); included angle 12.4 deg"
+      ],
+      "warnings": [
+        "METRIC 6 mm SHANK: needs a 6 mm collet. Do not run it in a 1/4 in (6.35 mm) collet.",
+        "Not a V-bit. Very steep (t = 0.1086), so fit is ~5x more sensitive to error than a 60 deg V-bit. Always run the calibration test.",
+        "Tip is 0.5 mm wide. If the CAM treats it as a sharp V-bit, apply the tip correction (SKILL.md F10-F12)."
+      ]
+    },
+    {
+      "id": "spetool-compression-1-4",
+      "nickname": "SpeTool 1/4 in compression spiral (clearance / profile bit)",
+      "brand": "SpeTool",
+      "model": "compression spiral, 1/4 in shank, 1 in cutting length (Amazon B09DTSXTRD; likely W02003 family, coated)",
+      "source_url": "https://www.amazon.ca/dp/B09DTSXTRD",
+      "spec_source": "https://spetools.com/products/1-4-compression-spiral-router-bit-w02003",
+      "type": "compression_endmill",
+      "roles": [
+        "clearance",
+        "profile_cutout",
+        "surfacing_light"
+      ],
+      "cut_diameter": 0.25,
+      "shank": 0.25,
+      "cutting_length": 1.0,
+      "overall_length": 2.5,
+      "flutes": 2,
+      "direction": "compression (up-cut tip, down-cut above)",
+      "coating": "coated (per Amazon title)",
+      "rpm_recommended": 18000,
+      "upcut_length": null,
+      "verified": [
+        "shank",
+        "cutting_length (Amazon title)"
+      ],
+      "assumptions": [
+        "cut_diameter 1/4 in, overall 2.5 in, 2 flutes, 18000 rpm taken from SpeTool's W02003 page; the Amazon listing has variants, so confirm the diameter of the one you own"
+      ],
+      "warnings": [
+        "Compression bit: the short up-cut part at the tip only clears chips for shallow cuts. Keep each pass shallower than the up-cut zone (measure it on the bit) or chips pack in the pocket.",
+        "Best for profile cut-outs (clean top and bottom edges). For pocket clearing an up-cut end mill is better if you buy one."
+      ]
+    },
+    {
+      "id": "spetool-downcut-1-4",
+      "nickname": "SpeTool 1/4 in down-cut spiral, SPE-X coated (clearance bit, clean top edges)",
+      "brand": "SpeTool",
+      "model": "down-cut spiral 1/4 in dia, 1 in cutting length, SPE-X coating (Amazon B09DTVQSY3)",
+      "source_url": "https://www.amazon.ca/dp/B09DTVQSY3",
+      "spec_source": "Amazon listing title as indexed by search (amazon.ca / amazon.com.mx / ubuy)",
+      "type": "downcut_endmill",
+      "roles": [
+        "clearance",
+        "profile_cutout",
+        "surfacing_light"
+      ],
+      "cut_diameter": 0.25,
+      "shank": 0.25,
+      "cutting_length": 1.0,
+      "overall_length": 2.5,
+      "flutes": 2,
+      "direction": "downcut",
+      "coating": "SPE-X extra long life",
+      "verified": [
+        "cut_diameter",
+        "shank",
+        "cutting_length",
+        "direction",
+        "coating"
+      ],
+      "assumptions": [
+        "overall length 2.5 in and 2 flutes are typical for this SpeTool series; confirm on the bit"
+      ],
+      "warnings": [
+        "Down-cut pushes chips down: clean top edges but chips pack in deep pockets. Fine for inlay pockets up to ~0.25 in; use shallow passes (<= 1/2 x diameter = 0.125 in per pass) and clear chips between passes."
+      ]
+    }
+  ],
+  "TEMPLATE": {
+    "id": "brand-model",
+    "nickname": "",
+    "brand": "",
+    "model": "",
+    "source_url": "",
+    "type": "v_bit | tapered_ball_nose | upcut_endmill | downcut_endmill | compression_endmill | ball_endmill | surfacing",
+    "roles": [
+      "vcarve_detail | clearance | profile_cutout | surfacing"
+    ],
+    "angle_per_side_deg": null,
+    "angle_included_deg": null,
+    "tip_diameter": 0.0,
+    "cut_diameter": null,
+    "shank": 0.25,
+    "cutting_length": null,
+    "overall_length": null,
+    "flutes": null,
+    "direction": "",
+    "coating": "",
+    "verified": [],
+    "assumptions": [],
+    "warnings": []
+  }
+}
