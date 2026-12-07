@@ -1,0 +1,6 @@
+{"commands":[
+ {"command":"solid.chamfer","params":{"edges":[[0,-20,0]],"distance":0.6,"name":"FootChamfer"}},
+ {"command":"body.rename","params":{"body":"Body1","name":"Tray"}},
+ {"command":"body.print_face","params":{"body":"Tray","point":[0,0,0]}},
+ {"command":"body.print_faces","params":{}}
+]}
